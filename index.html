@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BG BRAINROD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="overlay">
+  <h1>BG<br><span>BRAINROD</span></h1>
+  <p>няма смисъл<br>само brainrod</p>
+
+  <a href="brainrod.html" class="btn">ВИЖ BRAINROD</a>
+  <button onclick="brainrod()">ОЩЕ BRAINROD</button>
+
+  <div id="counter">0</div>
+</div>
+
+<audio id="sound" src="sound.mp3"></audio>
+
+<script>
+  let count = 0;
+  function brainrod() {
+    count++;
+    document.getElementById("counter").innerText = count;
+    const s = document.getElementById("sound");
+    if (s) {
+      s.currentTime = 0;
+      s.play();
+    }
+    document.body.style.backgroundColor =
+      `hsl(${Math.random()*360},100%,10%)`;
+  }
+</script>
+
+</body>
+</html>
